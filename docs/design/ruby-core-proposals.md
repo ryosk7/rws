@@ -1,6 +1,6 @@
 # Proposals to ruby-core from the rax-box branch
 
-Status: drafts, not sent. Each comes from a patch on the `rax-box` branch of CRuby v4.0.10 (which box/build-ruby built before rws moved to master) and
+Status: drafts, except where the end of this document says one was sent. Each comes from a patch on the `rax-box` branch of CRuby v4.0.10 (which box/build-ruby built before rws moved to master) and
 from the tests that patch added (`test/ruby/test_box.rb`, `test/ruby/test_objectspace.rb`). The order is the order
 to send them: plain bug fixes first, then the features they make room for. Everything here was checked against the
 released `ruby 4.0.10 (2026-11-19 revision a704b7cd95)` with `RUBY_BOX=1`.
@@ -326,3 +326,20 @@ fail only where step 4d changes rws: the pinned version (doctor and containment 
 `Ruby::Prism` (error_highlight on master spots `Ruby::Prism` nodes only), and `JSON.parse`'s `create_additions:`,
 removed in json 3. The test reporter also wrote into the guest's pipe once a guest had started: on master `$stdout` is `STDOUT`
 itself, which the host moves to that pipe, so test/test_helper.rb reports to a copy of it (step 4d).
+
+## `rws-master` on the 4.1.0 release (2026-12-27)
+
+`rws-master` 859107167f merges the tag v4.1.0 (149c31e378): 180 commits after the old base, among them fixes of
+memory-safety bugs in String, IO, Range and the encodings that code in a restricted box can reach. What the branch
+adds to CRuby is otherwise the same. rws follows releases from here on; the branches to propose are based on
+ruby/ruby's master.
+
+- `thread.c`: the start of a box thread's CPU time stands before the release's `REWIND_ROOT`.
+- ZJIT: its new `attr_writer` path passes the state the `watch_writes` guard needs, and the snapshots are made again.
+- The box's fields in `rb_thread_t` moved to its end. They stood before `ractor`, whose offset is a constant in ZJIT's
+  checked-in bindings, so ZJIT crashed on `rws-master`. rws's own build has YJIT only.
+
+Checks: `make btest` 2163 pass; `make zjit-test` 2291 pass; `make test-all` 42546 tests, the same 3 environment
+failures; the containment suite and rws's own tests pass.
+
+Sent to ruby/ruby: `box-load-iseq-hook` as pull request 21215 (2026-12-26).

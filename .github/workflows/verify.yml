@@ -1,6 +1,6 @@
 name: verify
 
-# Builds the box Ruby (ruby master with the Ruby::Box patches, the rws-master branch of github.com/ryosk7/ruby) and
+# Builds the box Ruby (Ruby 4.1.0 with the Ruby::Box patches, the rws-master branch of github.com/ryosk7/ruby) and
 # runs the whole suite and the escape suite with it, on Linux and on every macOS release rws supports.
 
 on:
@@ -23,7 +23,7 @@ jobs:
       BOX_PREFIX: ${{ github.workspace }}/../box-ruby
     steps:
       - uses: actions/checkout@v4
-      # The base Ruby that builds the box Ruby from git; .ruby-version names master's version, which has no release.
+      # The base Ruby that builds the box Ruby from git; .ruby-version names the box Ruby's own version.
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "4.0"

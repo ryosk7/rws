@@ -1,7 +1,7 @@
 # rws: brief for contributors and their agents
 
 rws (Ruby Workspace) gives an LLM agent a real CRuby to think in. From any agent's shell, `rws` runs CRuby
-(ruby master with rws's box patches) in a persistent session per project; the session survives across agent sessions.
+(Ruby 4.1.0 with rws's box patches) in a persistent session per project; the session survives across agent sessions.
 The Ruby runs in a restricted `Ruby::Box` of the host process, on CRuby built from the `rws-master` branch
 (docs/design/ruby-core-proposals.md, box/README.md): it reads and writes the project except `.git/`, has no network
 and starts no process; every write is journaled and can be undone. rws is built to become a feature of Ruby: CRuby
@@ -29,8 +29,8 @@ code has run, is untrusted. Restore loads the session's last box image (`Ruby::B
 run again.
 
 What good work looks like here:
-- Ruby as pinned in `.ruby-version` (master's version); standard library and bundled gems only; ask before adding a
-  dependency. No Rails, no ActiveSupport.
+- Ruby as pinned in `.ruby-version` (the version the box Ruby is built on); standard library and bundled gems only;
+  ask before adding a dependency. No Rails, no ActiveSupport.
 - Small and direct. Prefer `Data` value objects and explicit interfaces; no speculative abstractions.
 - Tests never call a real LLM or the network and never touch the user's real store; use temp dirs and scripted
   models. Containment tests launch real guests.

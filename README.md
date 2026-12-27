@@ -4,7 +4,7 @@ A persistent, contained Ruby session for coding agents. Experimental, and it nee
 ([Install](#install)).
 
 rws gives coding agents (Claude Code, Codex, any agent with a shell) one command, `rws`, that runs the Ruby on its
-standard input in real CRuby (ruby master with rws's patches) in a persistent session per project. Locals, methods,
+standard input in real CRuby (Ruby 4.1.0 with rws's patches) in a persistent session per project. Locals, methods,
 classes and constants survive across calls and across agent sessions, and every agent working in a project shares its
 session, so the agent can keep its working notes and intermediate data as Ruby values and bring back only what it
 needs. The Ruby runs in a restricted `Ruby::Box` of a per-project host process, on a CRuby built with rws's patches
@@ -69,7 +69,7 @@ fix or a single report. What to know before relying on these numbers:
 
 ## Install
 
-The gem alone is not enough: rws runs on ruby master with rws's patches, which `box/build-ruby` builds from the
+The gem alone is not enough: rws runs on Ruby 4.1.0 with rws's patches, which `box/build-ruby` builds from the
 `rws-master` branch of github.com/ryosk7/ruby. Building it needs git, a C compiler, make, a Ruby to start from, and
 
 - Debian and Ubuntu: `autoconf bison pkg-config rustc libyaml-dev libssl-dev libffi-dev zlib1g-dev libgmp-dev`

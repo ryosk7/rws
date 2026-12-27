@@ -1,7 +1,7 @@
 # rws (Ruby Workspace): design
 
 rws gives coding agents a real CRuby to think in. An agent (Claude Code, Codex, any agent with a shell) runs
-`rws` with Ruby on its standard input, and the code runs in a persistent session of CRuby (ruby master) that belongs to the
+`rws` with Ruby on its standard input, and the code runs in a persistent session of CRuby (Ruby 4.1.0) that belongs to the
 project. Locals, methods, classes, constants and procs stay for the next call, for the next agent session, and for
 every agent working in the same project. In one call the agent's Ruby searches, reads, decides, edits and checks, and only what it prints
 comes back into the agent's context. The code runs in a restricted `Ruby::Box` whose gates are in CRuby itself, on a
@@ -134,7 +134,7 @@ The file gate works on Linux and macOS with `openat` and `O_NOFOLLOW`; CPU time 
 | T8 | Another local user reaches the host | the socket's directory must be a 0700 directory owned by the user, or the entry refuses | none for other users; any process of the same user can connect, as it could run `rws` |
 | T9 | Two hosts write the same store | `flock`; a session without the lock is ephemeral and writes nothing | - |
 
-Ruby is pinned to master's version, 4.1.0; the box Ruby is built from the `rws-master` branch, on ruby master.
+Ruby is pinned to 4.1.0; the box Ruby is built from the `rws-master` branch, on the 4.1.0 release.
 
 ## 6. Alternatives considered
 

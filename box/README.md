@@ -1,6 +1,6 @@
 # The box Ruby and its escape suite
 
-CRuby built from ruby master with rws's patches (the `rws-master` branch; each patch, and why, is in
+CRuby 4.1.0 built from source with rws's patches (the `rws-master` branch; each patch, and why, is in
 docs/design/ruby-core-proposals.md), and the `Ruby::Box` escapes as a test suite that fails without them.
 
 - `build-ruby` builds and installs the box Ruby with YJIT (default: source `~/dev/cruby/ruby`, install
